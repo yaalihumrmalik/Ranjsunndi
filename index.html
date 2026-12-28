@@ -135,5 +135,55 @@
 
     </main>
 
+<script>
+
+const redirectButton =
+    document.querySelector(".join-button");
+
+const redirectSeconds =
+    document.getElementById("redirectSeconds");
+
+const redirectEndTime = Date.now() + 5000;
+
+let redirectCompleted = false;
+
+const redirectTimer = setInterval(function () {
+
+    const remaining = Math.max(
+        0,
+        redirectEndTime - Date.now()
+    );
+
+    redirectSeconds.textContent =
+        String(Math.ceil(remaining / 1000))
+        .padStart(2, "0") + " SEC";
+
+    if (remaining === 0 && !redirectCompleted) {
+
+        redirectCompleted = true;
+
+        clearInterval(redirectTimer);
+
+        window.location.href = redirectButton.href;
+
+    }
+
+}, 100);
+
+redirectButton.addEventListener("click", function () {
+
+    redirectCompleted = true;
+
+    clearInterval(redirectTimer);
+
+    document.getElementById("redirectProgress")
+        .style.animationPlayState = "paused";
+
+    redirectSeconds.textContent = "CONNECTING";
+
+});
+
+</script>
+
 </body>
 </html>
